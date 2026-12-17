@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luffy Tech | IT & Software Solutions</title>
+    <meta name="description" content="Luffy Tech is an online-first IT agency building fast websites, coaching portals, and custom web & mobile apps for growth.">
+    
+    <!-- Google Fonts: Inter & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#050814',
+                            900: '#0A0F24',
+                            800: '#111936',
+                            700: '#1C2852',
+                        },
+                        electric: {
+                            400: '#38BDF8',
+                            500: '#0EA5E9',
+                            600: '#0284C7',
+                        },
+                        straw: {
+                            gold: '#F59E0B',
+                            amber: '#FBBF24',
+                            red: '#EF4444',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-padding-top: 5.75rem;
+        }
+
+        html:has(#project-modal[open]) {
+            overflow: hidden;
+        }
+
+        #project-modal {
+            max-height: calc(100vh - 2rem);
+            max-height: calc(100dvh - 2rem);
+        }
+
+        #project-modal::backdrop {
+            background: rgb(5 8 20 / 80%);
+            backdrop-filter: blur(4px);
+        }
+
+        .project-group button:focus-visible {
+            outline: 2px solid #38BDF8;
+            outline-offset: 2px;
+        }
+
+        @media (max-width: 767px), (pointer: coarse) {
+            #quote-form :is(input, select, textarea) {
+                font-size: 1rem;
+                line-height: 1.5rem;
+            }
+        }
+
+        @media (max-width: 767px) {
+            html {
+                scroll-padding-top: 7.5rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html.scroll-smooth {
+                scroll-behavior: auto;
+            }
+        }
+    </style>
+</head>
+<body class="bg-navy-950 text-slate-100 font-sans antialiased selection:bg-electric-500 selection:text-white">
+
+    <!-- Background Subtle Ambient Glows -->
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+        <div class="absolute -top-40 -left-40 w-96 h-96 bg-electric-500/15 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/3 -right-32 w-80 h-80 bg-straw-gold/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-1/3 w-96 h-96 bg-electric-600/10 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- 1. Sticky Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-navy-950/85 backdrop-blur-md border-b border-navy-800/80">
+        <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between md:h-20">
+                
+                <!-- Brand Logo & Wordmark with Geometric Straw-Hat SVG -->
+                <a href="#top" class="flex self-start md:self-auto items-center gap-2.5 h-14 md:h-auto group rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-electric-400">
+                    <div class="w-10 h-10 rounded-xl bg-navy-800 border border-navy-700 flex items-center justify-center group-hover:border-electric-400/60 transition-colors shadow-lg shadow-navy-950/50">
+                        <svg viewBox="0 0 40 40" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Luffy Tech Logo">
+                            <!-- Brim -->
+                            <ellipse cx="20" cy="24" rx="16" ry="5" fill="#F59E0B" />
+                            <ellipse cx="20" cy="23.5" rx="15" ry="4" fill="#FBBF24" />
+                            <!-- Crown -->
+                            <path d="M10 23C10 15 14 11 20 11C26 11 30 15 30 23H10Z" fill="#FBBF24" />
+                            <!-- Red Ribbon Band -->
+                            <path d="M10.5 20.5H29.5V23.2C26.5 24 23.2 24.4 20 24.4C16.8 24.4 13.5 24 10.5 23.2V20.5Z" fill="#EF4444" />
+                            <!-- Subtle Tech Circuit Line Accent -->
+                            <path d="M14 15.5H17L19 13.5" stroke="#0A0F24" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
+                            <circle cx="19" cy="13.5" r="1.2" fill="#0EA5E9"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-display font-bold text-lg sm:text-xl tracking-wide text-white leading-none">
+                            LUFFY <span class="text-electric-400">TECH</span>
+                        </span>
+                        <span class="text-[10px] tracking-widest text-slate-400 uppercase mt-0.5">IT &amp; Software Solutions</span>
+                    </div>
+                </a>
+
+                <nav aria-label="Main navigation" class="grid grid-cols-[repeat(3,minmax(0,1fr))_minmax(0,1.35fr)] md:flex items-center gap-1 md:gap-8 pb-2 md:pb-0 text-xs sm:text-sm font-medium text-slate-300">
+                    <a href="#services" class="inline-flex items-center justify-center min-h-11 rounded-lg hover:text-electric-400 transition-colors">Services</a>
+                    <a href="#projects" class="inline-flex items-center justify-center min-h-11 rounded-lg hover:text-electric-400 transition-colors">Projects</a>
+                    <a href="#process" class="inline-flex items-center justify-center min-h-11 rounded-lg hover:text-electric-400 transition-colors">Process</a>
+                    <a href="#contact" class="inline-flex items-center justify-center min-h-11 px-1.5 md:px-5 rounded-xl bg-electric-500 hover:bg-electric-400 text-navy-950 text-center font-semibold transition-all shadow-lg shadow-electric-500/20 hover:shadow-electric-400/30">
+                        Get a Quote
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main id="top">
+        <section id="services" class="pt-10 pb-8 sm:pt-16 sm:pb-14 md:pt-20 md:pb-16 border-b border-navy-800/60">
+            <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
+                <span class="text-xs font-semibold tracking-widest text-straw-amber uppercase">What We Build</span>
+                <h1 class="font-display text-[1.75rem]/8 sm:text-4xl font-bold text-white mt-2">Websites, portals &amp; custom apps</h1>
+                <div class="grid gap-2.5 mt-5 sm:gap-3 sm:mt-6 md:grid-cols-3">
+                    <div class="rounded-xl border border-navy-800 bg-navy-900 p-3.5 sm:p-5">
+                        <h2 class="font-display font-bold text-white">Business Websites</h2>
+                        <p class="mt-1 text-sm leading-relaxed text-slate-400">Showcase your services and make it easy for customers to get in touch.</p>
+                    </div>
+                    <div class="rounded-xl border border-navy-800 bg-navy-900 p-3.5 sm:p-5">
+                        <h2 class="font-display font-bold text-white">Coaching &amp; School Portals</h2>
+                        <p class="mt-1 text-sm leading-relaxed text-slate-400">Manage enquiries, attendance, and day-to-day administrative work.</p>
+                    </div>
+                    <div class="rounded-xl border border-navy-800 bg-navy-900 p-3.5 sm:p-5">
+                        <h2 class="font-display font-bold text-white">Custom Web &amp; Mobile Apps</h2>
+                        <p class="mt-1 text-sm leading-relaxed text-slate-400">Build tools around the workflows your team already uses.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Projects Section (Current, Future & Completed) -->
+        <section id="projects" class="py-10 sm:py-20 md:py-24">
+            <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-5 sm:mb-10 sm:gap-6">
+                    <div>
+                        <span class="text-xs font-semibold tracking-widest text-straw-amber uppercase">Project Pipeline</span>
+                        <h2 class="font-display text-[1.75rem]/8 sm:text-4xl font-bold text-white mt-2">Our Projects</h2>
+                        <p class="text-slate-400 text-sm mt-2 max-w-xl">Track what we are actively building, what is planned on our roadmap, and the live solutions we have delivered.</p>
+                    </div>
+
+                    <!-- Filter Tabs -->
+                    <div class="grid grid-cols-2 min-[360px]:grid-cols-4 sm:flex gap-2" role="group" aria-label="Filter projects">
+                        <button type="button" data-filter="all" aria-pressed="true" onclick="filterProjects('all')" class="project-tab min-h-11 px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-electric-500 text-navy-950 shadow-lg shadow-electric-500/20">
+                            All
+                        </button>
+                        <button type="button" data-filter="current" aria-pressed="false" onclick="filterProjects('current')" class="project-tab min-h-11 px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-navy-800 text-slate-300 border border-navy-700 hover:border-electric-400/60 hover:text-white">
+                            Current
+                        </button>
+                        <button type="button" data-filter="future" aria-pressed="false" onclick="filterProjects('future')" class="project-tab min-h-11 px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-navy-800 text-slate-300 border border-navy-700 hover:border-straw-gold/60 hover:text-white">
+                            Future
+                        </button>
+                        <button type="button" data-filter="completed" aria-pressed="false" onclick="filterProjects('completed')" class="project-tab min-h-11 px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-navy-800 text-slate-300 border border-navy-700 hover:border-emerald-400/60 hover:text-white">
+                            Completed
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 1. Current Projects -->
+                <div class="project-group mb-10 sm:mb-12" data-category="current">
+                    <div class="flex items-center gap-3 mb-5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-electric-400 animate-pulse"></span>
+                        <h3 class="font-display text-xl sm:text-2xl font-bold text-white">Current Projects</h3>
+                        <span class="px-2.5 py-0.5 rounded-full bg-electric-500/15 border border-electric-500/30 text-electric-400 text-xs font-medium">In Progress</span>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-4 md:gap-6">
+                        <!-- Current 1 -->
+                        <button type="button" onclick="openProjectModal('schoolPortal')" class="text-left group rounded-2xl bg-navy-900 border border-navy-800 hover:border-electric-400/70 overflow-hidden transition-all duration-300 hover:-translate-y-1 focus:outline-none">
+                            <div class="h-32 md:h-36 bg-gradient-to-br from-electric-600/30 via-navy-800 to-navy-950 p-4 sm:p-5 flex flex-col justify-between border-b border-navy-800">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="px-2.5 py-1 rounded-full bg-navy-950/80 border border-electric-500/30 text-electric-400 text-xs font-medium">Mobile &amp; Backend</span>
+                                    <span class="px-2.5 py-1 rounded-full bg-electric-500/20 text-electric-300 text-xs font-semibold">In Progress &middot; 65%</span>
+                                </div>
+                                <div class="w-full bg-navy-950/90 h-2 rounded-full overflow-hidden border border-navy-700/60">
+                                    <div class="bg-gradient-to-r from-electric-500 to-sky-300 h-full w-[65%] rounded-full"></div>
+                                </div>
+                            </div>
+                            <div class="p-5 sm:p-6">
+                                <h4 class="font-display text-lg sm:text-xl font-bold text-white group-hover:text-electric-400 transition-colors">Custom School Student Portal</h4>
+                                <p class="text-slate-400 text-sm mt-2">Cross-platform portal with AdmNo authentication, attendance views, notices, and downloadable study materials.</p>
+                                <div class="flex flex-wrap gap-2 mt-4">
+                                    <span class="px-2.5 py-1 rounded-lg bg-navy-800 text-slate-300 text-xs">Flutter</span>
+                                    <span class="px-2.5 py-1 rounded-lg bg-navy-800 text-slate-300 text-xs">Python FastAPI</span>
+                                    <span class="px-2.5 py-1 rounded-lg bg-navy-800 text-slate-300 text-xs">Uvicorn</span>
+                                </div>
+                            </div>
+                        </button>
+
+                        <!-- Current 2 -->
+                        <button type="button" onclick="openProjectModal('coachingAttendance')" class="text-left group rounded-2xl bg-navy-900 border border-navy-800 hover:border-electric-400/70 overflow-hidden transition-all duration-300 hover:-translate-y-1 focus:outline-none">
+                            <div class="h-32 md:h-36 bg-gradient-to-br from-sky-500/25 via-navy-800 to-navy-950 p-4 sm:p-5 flex flex-col justify-between border-b border-navy-800">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="px-2.5 py-1 rounded-full bg-navy-950/80 border border-electric-500/30 text-electric-400 text-xs font-medium">Web App</span>
+                                    <span class="px-2.5 py-1 rounded-full bg-electric-500/20 text-electric-300 text-xs font-semibold">In Progress &middot; 40%</span>
+                                </div>
+                                <div class="w-full bg-navy-950/90 h-2 rounded-full overflow-hidden border border-navy-700/60">
+                                    <div class="bg-gradient-to-r from-electric-500 to-sky-300 h-full w-[40%] rounded-full"></div>
+                                </div>
+                            </div>
+                            <div class="p-5 sm:p-6">
+                                <h4 class="font-display text-lg sm:text-xl font-bold text-white group-hover:text-electric-400 transition-colors">Coaching Attendance &amp; Lead Web App</h4>
+                                <p class="text-slate-400 text-sm mt-2">Lightweight dashboard for daily batch attendance, demo-class enquiry tracking, and quick WhatsApp follow-ups.</p>
+                                <div class="flex flex-wrap gap-2 mt-4">
+                                    <span class="px-2.5 py-1 rounded-lg bg-navy-800 text-slate-300 text-xs">HTML/Tailwind</span>
+                                    <span class="px-2.5 py-1 rounded-lg bg-navy-800 text-slate-300 text-xs">FastAPI</span>
+                                    <span class="px-2.5 py-1 rounded-lg bg-navy-800 text-slate-300 text-xs">SQLite</span>
+                                </div>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 2. Future Projects -->
+                <div class="project-group mb-10 sm:mb-12" data-category="future">
+                    <div class="flex items-center gap-3 mb-5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-straw-amber"></span>
+                        <h3 class="font-display text-xl sm:text-2xl font-bold text-white">Future Projects</h3>
+                        <span class="px-2.5 py-0.5 rounded-full bg-straw-gold/15 border border-straw-gold/30 text-straw-amber text-xs font-medium">Roadmap</span>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-4 md:gap-6">
+                        <!-- Future 1 -->
+                        <button type="button" onclick="openProjectModal('invoiceSaas')" class="text-left group rounded-2xl bg-navy-900 border border-navy-800 hover:border-straw-gold/70 overflow-hidden transition-all duration-300 hover:-translate-y-1 focus:outline-none">
+                            <div class="h-32 md:h-36 bg-gradient-to-br from-straw-gold/25 via-navy-800 to-navy-950 p-4 sm:p-5 flex flex-col justify-between border-b border-navy-800">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="px-2.5 py-1 rounded-full bg-navy-950/80 border border-straw-gold/30 text-straw-amber text-xs font-medium">SaaS Concept</span>
+                                    <span class="px-2.5 py-1 rounded-full bg-straw-gold/15 text-straw-amber text-xs font-semibold">Planned / Roadmap</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="h-2 w-12 rounded-full bg-straw-gold/60"></span>
+                                    <span class="h-2 w-24 rounded-full bg-navy-700"></span>
+                                </div>
+                            </div>
+                            <div class="p-5 sm:p-6">
+                                <h4 class="font-display text-lg sm:text-xl font-bold text-white group-hover:text-straw-amber transition-colors">Automated Invoice &amp; WhatsApp Reminder SaaS</h4>
+                                <p class="text-slate-400 text-sm mt-2">One-click PDF invoicing and automated fee/payment reminders tailored for local shops and tuition centers.</p>
+                                <div class="flex flex-wrap gap-2 mt-4">
+                                    <span class="px-2.5 py-1 rounded-lg bg-navy-800 text-slate-300 text-xs">Python</span>
+                                    <span class="px-2.5 py-1 rounded-lg bg-navy-800 text-slate-300 text-xs">WhatsApp API</span>
+                                    <span class="px-2.5 py-1 rounded-lg bg-navy-800 text-slate-300 text-xs">PDF Engine</span>
+                                </div>
+                            </div>
+                        </button>
+
+                        <!-- Future 2 -->
+                        <button type="button" onclick="openProjectModal('quizPlatform')" class="text-left group rounded-2xl bg-navy-900 border border-navy-800 hover:border-straw-gold/70 overflow-hidden transition-all duration-300 hover:-translate-y-1 focus:outline-none">
+                            <div class="h-32 md:h-36 bg-gradient-to-br from-straw-red/20 via-navy-800 to-navy-950 p-4 sm:p-5 flex flex-col justify-between border-b border-navy-800">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="px-2.5 py-1 rounded-full bg-navy-950/80 border border-straw-gold/30 text-straw-amber text-xs font-medium">EdTech</span>
+                                    <span class="px-2.5 py-1 rounded-full bg-straw-gold/15 text-straw-amber text-xs font-semibold">Planned / Roadmap</span>
+                                </div>
+                                <div class="grid grid-cols-3 gap-2">
+                                    <div class="h-6 rounded-lg bg-navy-950/70 border border-navy-700/60"></div>
+                                    <div class="h-6 rounded-lg bg-navy-950/70 border border-straw-gold/30"></div>
+                                    <div class="h-6 rounded-lg bg-navy-950/70 border border-navy-700/60"></div>
+                                </div>
+                            </div>
+                            <div class="p-5 sm:p-6">
+                                <h4 class="font-display text-lg sm:text-xl font-bold text-white group-hover:text-straw-amber transition-colors">Multi-Tenant Quiz &amp; Mock Test Platform</h4>
+                                <p class="text-slate-400 text-sm mt-2">Self-serve portal for institutes to publish timed mock tests, auto-grade answers, and share student scorecards.</p>
+                                <div class="flex flex-wrap gap-2 mt-4">
+                                    <span class="px-2.5 py-1 rounded-lg bg-navy-800 text-slate-300 text-xs">FastAPI</span>
+                                    <span class="px-2.5 py-1 rounded-lg bg-navy-800 text-slate-300 text-xs">PostgreSQL</span>
+                                    <span class="px-2.5 py-1 rounded-lg bg-navy-800 text-slate-300 text-xs">Tailwind CSS</span>
+                                </div>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3. Completed Projects -->
+                <div class="project-group" data-category="completed">
+                    <div class="flex items-center gap-3 mb-5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                        <h3 class="font-display text-xl sm:text-2xl font-bold text-white">Completed Projects</h3>
+                        <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-medium">Delivered &middot; Live</span>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-4 md:gap-6">
+                        <!-- Completed 1 -->
+                        <button type="button" onclick="openProjectModal('coachingSite')" class="text-left group rounded-2xl bg-navy-900 border border-navy-800 hover:border-emerald-400/70 overflow-hidden transition-all duration-300 hover:-translate-y-1 focus:outline-none">
+                            <div class="h-32 md:h-36 bg-gradient-to-br from-emerald-500/20 via-navy-800 to-navy-950 p-4 sm:p-5 flex flex-col justify-between border-b border-navy-800">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="px-2.5 py-1 rounded-full bg-navy-950/80 border border-emerald-500/30 text-emerald-400 text-xs font-medium">Website</span>
+                                    <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-xs font-semibold">Completed &middot; Live</span>
+                                </div>
+                                <div class="space-y-1.5">
+                                    <div class="h-2.5 w-2/3 bg-white/80 rounded-full"></div>
+                                    <div class="h-2 w-1/3 bg-emerald-400/70 rounded-full"></div>
+                                </div>
+                            </div>
+                            <div class="p-5 sm:p-6">
+                                <h4 class="font-display text-lg sm:text-xl font-bold text-white group-hover:text-emerald-400 transition-colors">Coaching Center Landing &amp; Booking Site</h4>
+                                <p class="text-slate-400 text-sm mt-2">Fast, mobile-first business landing page with course cards, results gallery, and one-tap WhatsApp booking.</p>
+                                <div class="flex flex-wrap gap-2 mt-4">
+                                    <span class="px-2.5 py-1 rounded-lg bg-navy-800 text-slate-300 text-xs">HTML/Tailwind</span>
+                                    <span class="px-2.5 py-1 rounded-lg bg-navy-800 text-slate-300 text-xs">WhatsApp CTA</span>
+                                    <span class="px-2.5 py-1 rounded-lg bg-navy-800 text-slate-300 text-xs">SEO Ready</span>
+                                </div>
+                            </div>
+                        </button>
+
+                        <!-- Completed 2 -->
+                        <button type="button" onclick="openProjectModal('telemetryViz')" class="text-left group rounded-2xl bg-navy-900 border border-navy-800 hover:border-emerald-400/70 overflow-hidden transition-all duration-300 hover:-translate-y-1 focus:outline-none">
+                            <div class="h-32 md:h-36 bg-gradient-to-br from-emerald-500/20 via-navy-800 to-electric-600/20 p-4 sm:p-5 flex flex-col justify-between border-b border-navy-800">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="px-2.5 py-1 rounded-full bg-navy-950/80 border border-emerald-500/30 text-emerald-400 text-xs font-medium">Hardware Tool</span>
+                                    <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-xs font-semibold">Completed &middot; Live</span>
+                                </div>
+                                <div class="flex items-end gap-1.5 h-8">
+                                    <span class="w-3 bg-emerald-400/50 rounded-t h-3"></span>
+                                    <span class="w-3 bg-emerald-400/70 rounded-t h-6"></span>
+                                    <span class="w-3 bg-electric-400/80 rounded-t h-5"></span>
+                                    <span class="w-3 bg-emerald-400 rounded-t h-8"></span>
+                                    <span class="w-3 bg-electric-400/70 rounded-t h-4"></span>
+                                </div>
+                            </div>
+                            <div class="p-5 sm:p-6">
+                                <h4 class="font-display text-lg sm:text-xl font-bold text-white group-hover:text-emerald-400 transition-colors">Real-Time Hardware Telemetry Visualizer</h4>
+                                <p class="text-slate-400 text-sm mt-2">Single-screen HTML/USB dashboard for streaming live sensor data and monitoring device metrics in real time.</p>
+                                <div class="flex flex-wrap gap-2 mt-4">
+                                    <span class="px-2.5 py-1 rounded-lg bg-navy-800 text-slate-300 text-xs">HTML/JS</span>
+                                    <span class="px-2.5 py-1 rounded-lg bg-navy-800 text-slate-300 text-xs">Web Serial / USB</span>
+                                    <span class="px-2.5 py-1 rounded-lg bg-navy-800 text-slate-300 text-xs">Live Charts</span>
+                                </div>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. How We Work (3-Step Process) -->
+        <section id="process" class="py-10 sm:py-20 md:py-24 bg-navy-900/40 border-y border-navy-800/60">
+            <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
+                    <span class="text-xs font-semibold tracking-widest text-electric-400 uppercase">Simple Workflow</span>
+                    <h2 class="font-display text-[1.75rem]/8 sm:text-4xl font-bold text-white mt-2">How We Work</h2>
+                    <p class="text-slate-400 mt-3 text-sm sm:text-base">From first message to live launch—completely online and transparent.</p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-5 md:gap-8">
+                    <!-- Step 1 -->
+                    <div class="relative p-5 sm:p-7 rounded-2xl bg-navy-900 border border-navy-800">
+                        <span class="font-display text-5xl font-bold text-navy-800 absolute top-5 right-6 select-none">01</span>
+                        <div class="w-11 h-11 rounded-xl bg-electric-500/15 border border-electric-500/30 flex items-center justify-center text-electric-400 font-display font-bold mb-5">1</div>
+                        <h3 class="font-display text-xl font-bold text-white mb-2">Share Your Idea</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Tell us what you need via WhatsApp, Email, or our form. We agree on features, timeline, and a clear upfront price.
+                        </p>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="relative p-5 sm:p-7 rounded-2xl bg-navy-900 border border-navy-800">
+                        <span class="font-display text-5xl font-bold text-navy-800 absolute top-5 right-6 select-none">02</span>
+                        <div class="w-11 h-11 rounded-xl bg-straw-gold/15 border border-straw-gold/30 flex items-center justify-center text-straw-amber font-display font-bold mb-5">2</div>
+                        <h3 class="font-display text-xl font-bold text-white mb-2">Fast Build &amp; Review</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            We build a clean, mobile-first version fast and share a live preview link so you can test and request tweaks easily.
+                        </p>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="relative p-5 sm:p-7 rounded-2xl bg-navy-900 border border-navy-800">
+                        <span class="font-display text-5xl font-bold text-navy-800 absolute top-5 right-6 select-none">03</span>
+                        <div class="w-11 h-11 rounded-xl bg-straw-red/15 border border-straw-red/30 flex items-center justify-center text-straw-red font-display font-bold mb-5">3</div>
+                        <h3 class="font-display text-xl font-bold text-white mb-2">Launch &amp; Support</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            We deploy your site, connect your custom domain, and stay available for updates and monthly maintenance.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Contact / Get a Quote Section -->
+        <section id="contact" class="py-10 sm:py-20 md:py-24">
+            <div class="max-w-5xl mx-auto px-3.5 sm:px-6 lg:px-8">
+                <div class="rounded-3xl bg-navy-900 border border-navy-800 p-4 sm:p-10 lg:p-12 shadow-2xl">
+                    <div class="grid lg:grid-cols-12 gap-8 sm:gap-10 items-start">
+                        
+                        <!-- Left Contact Info -->
+                        <div class="lg:col-span-5 space-y-6">
+                            <div>
+                                <span class="text-xs font-semibold tracking-widest text-straw-amber uppercase">Get a Quote</span>
+                                <h2 class="font-display text-[1.75rem]/8 sm:text-3xl font-bold text-white mt-2">Ready to Go Digital?</h2>
+                                <p class="text-slate-400 text-sm mt-3 leading-relaxed">
+                                    Send us a quick message about your website, portal, or custom app. We reply fast—usually within a few hours.
+                                </p>
+                            </div>
+
+                            <!-- Direct Contact Buttons -->
+                            <div class="space-y-3 pt-2">
+                                <a href="mailto:luffytech1007@gmail.com" class="flex items-center gap-3 p-4 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 transition-colors">
+                                    <div class="w-10 h-10 rounded-lg bg-electric-500/15 text-electric-400 flex items-center justify-center shrink-0">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-slate-400">Email Us</p>
+                                        <p class="text-sm font-semibold text-white">luffytech1007@gmail.com</p>
+                                    </div>
+                                </a>
+
+                                <a href="https://wa.me/919025223561?text=Hi%20Luffy%20Tech!%20I%20would%20like%20a%20quote%20for%20a%20project." target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-4 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 transition-colors">
+                                    <div class="w-10 h-10 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-slate-400">Chat Directly</p>
+                                        <p class="text-sm font-semibold text-white">Message on WhatsApp</p>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Right Inquiry Form -->
+                        <div class="lg:col-span-7">
+                            <form id="quote-form" class="space-y-4">
+                                <div class="grid sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label for="name" class="block text-xs font-medium text-slate-300 mb-1.5">Your Name</label>
+                                        <input type="text" id="name" required placeholder="e.g., Arjun Kumar" class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-electric-400 transition-colors">
+                                    </div>
+                                    <div>
+                                        <label for="contact-info" class="block text-xs font-medium text-slate-300 mb-1.5">Email or WhatsApp</label>
+                                        <input type="text" id="contact-info" required placeholder="name@email.com / +91..." class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-electric-400 transition-colors">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="service" class="block text-xs font-medium text-slate-300 mb-1.5">Service Needed</label>
+                                    <select id="service" class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-navy-700 text-white text-sm focus:outline-none focus:border-electric-400 transition-colors">
+                                        <option value="Business Website">Business Website</option>
+                                        <option value="Coaching & School Portal">Coaching &amp; School Portal</option>
+                                        <option value="Custom Web / Mobile App">Custom Web / Mobile App (Python/Flutter)</option>
+                                        <option value="Monthly Maintenance">Monthly Maintenance &amp; Support</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label for="details" class="block text-xs font-medium text-slate-300 mb-1.5">Project Details</label>
+                                    <textarea id="details" rows="4" required placeholder="Briefly tell us what you want to build and your timeline..." class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-electric-400 transition-colors resize-none"></textarea>
+                                </div>
+
+                                <button type="submit" class="w-full py-3.5 rounded-xl bg-electric-500 hover:bg-electric-400 text-navy-950 font-semibold text-sm sm:text-base transition-all shadow-lg shadow-electric-500/20">
+                                    Send Project Inquiry
+                                </button>
+                            </form>
+
+                            <!-- Confirmation Message Box (Hidden initially) -->
+                            <div id="form-success" class="hidden p-6 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-center space-y-3">
+                                <div class="w-12 h-12 mx-auto rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                </div>
+                                <h3 class="font-display text-xl font-bold text-white">Inquiry Received!</h3>
+                                <p class="text-slate-300 text-sm" id="success-text">Thank you for reaching out to Luffy Tech. We will get back to you shortly.</p>
+                                <button type="button" onclick="resetQuoteForm()" class="mt-2 px-5 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 text-white text-xs font-medium transition-colors">
+                                    Send Another Message
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="principle" aria-labelledby="principle-title" class="max-w-5xl mx-auto px-3.5 sm:px-6 lg:px-8 pb-10 sm:pb-16">
+            <div class="rounded-2xl border border-navy-800 bg-gradient-to-br from-straw-gold/10 via-navy-900 to-navy-900 p-5 sm:p-8">
+                <h2 id="principle-title" class="text-xs font-semibold tracking-widest text-straw-amber uppercase">Our Principle</h2>
+                <div class="grid items-center gap-5 mt-4 md:grid-cols-2 md:gap-8">
+                    <figure>
+                        <blockquote cite="https://www.crunchyroll.com/hi/news/features/2025/5/12/one-piece-quotes" class="border-l-2 border-straw-amber pl-4 font-display text-2xl leading-tight font-bold text-white sm:text-3xl">
+                            <p>“As long as I’m still alive, I have infinite chances.”</p>
+                        </blockquote>
+                        <figcaption class="mt-2 pl-4 text-sm text-slate-400">&mdash; Monkey D. Luffy, <cite>One Piece</cite>, Episode 1051</figcaption>
+                    </figure>
+                    <p class="text-sm leading-relaxed text-slate-300 sm:text-base">A setback is a reason to try a better approach, not to give up. We figure out what went wrong and keep you in the loop as we move forward together.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 7. Footer -->
+    <footer class="border-t border-navy-800 bg-navy-950 py-8 sm:py-10">
+        <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center">
+                <span class="font-display font-bold text-white">LUFFY <span class="text-electric-400">TECH</span></span>
+                <span class="text-slate-600">|</span>
+                <p class="text-slate-400 text-sm">&copy; 2026 Luffy Tech. All rights reserved.</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 sm:gap-x-6 text-sm text-slate-400">
+                <a href="#services" class="hover:text-electric-400 transition-colors">Services</a>
+                <a href="#projects" class="hover:text-electric-400 transition-colors">Projects</a>
+                <a href="#process" class="hover:text-electric-400 transition-colors">Process</a>
+                <a href="#contact" class="hover:text-electric-400 transition-colors">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Project Preview Modal -->
+    <dialog id="project-modal" aria-labelledby="modal-title" class="m-auto w-[calc(100%-2rem)] max-w-lg rounded-2xl bg-navy-900 border border-navy-700 text-slate-100 shadow-2xl overflow-y-auto overscroll-contain">
+            <div class="sticky top-0 z-10 flex items-center justify-between gap-2 px-4 sm:px-6 py-2 bg-navy-900 border-b border-navy-800">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span id="modal-tag" class="px-2.5 py-1 rounded-full bg-electric-500/15 text-electric-400 text-xs font-semibold">Category</span>
+                    <span id="modal-status" class="px-2.5 py-1 rounded-full bg-navy-800 text-slate-300 text-xs font-medium">Status</span>
+                </div>
+                <button type="button" onclick="closeProjectModal()" aria-label="Close project details" autofocus class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-slate-400 hover:text-white hover:bg-navy-800 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="p-4 sm:p-6 space-y-4">
+                <h3 id="modal-title" class="font-display text-2xl font-bold text-white">Project Title</h3>
+                <p id="modal-desc" class="text-slate-300 text-sm leading-relaxed"></p>
+
+                <!-- Optional Progress Bar (shown for Current projects) -->
+                <div id="modal-progress-wrap" class="hidden space-y-1.5">
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="text-slate-400 font-medium">Build Progress</span>
+                        <span id="modal-progress-label" class="text-electric-400 font-semibold">0%</span>
+                    </div>
+                    <div class="w-full h-2 rounded-full bg-navy-950 border border-navy-800 overflow-hidden">
+                        <div id="modal-progress-bar" class="h-full rounded-full bg-gradient-to-r from-electric-500 to-sky-300" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Tech Stack Chips -->
+                <div id="modal-stack" class="flex flex-wrap gap-2"></div>
+                
+                <div class="p-4 rounded-xl bg-navy-950 border border-navy-800">
+                    <p class="text-xs font-semibold text-straw-amber uppercase tracking-wider mb-2">Key Features</p>
+                    <ul id="modal-features" class="space-y-1.5 text-sm text-slate-300 list-disc list-inside"></ul>
+                </div>
+
+                <div class="flex flex-col-reverse min-[360px]:flex-row items-stretch justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeProjectModal()" class="min-h-11 px-4 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-200 text-sm font-medium transition-colors">Close</button>
+                    <a href="#contact" onclick="closeProjectModal()" class="inline-flex min-h-11 items-center justify-center px-4 rounded-xl bg-electric-500 hover:bg-electric-400 text-navy-950 text-center text-sm font-semibold transition-colors">Request Similar Build</a>
+                </div>
+            </div>
+    </dialog>
+
+    <script>
+        // Project Showcase Filter Tabs
+        function filterProjects(category) {
+            const groups = document.querySelectorAll('.project-group');
+            const tabs = document.querySelectorAll('.project-tab');
+
+            groups.forEach(group => {
+                const match = category === 'all' || group.dataset.category === category;
+                group.classList.toggle('hidden', !match);
+            });
+
+            tabs.forEach(tab => {
+                const isActive = tab.dataset.filter === category;
+                tab.setAttribute('aria-pressed', String(isActive));
+                tab.classList.toggle('bg-electric-500', isActive);
+                tab.classList.toggle('text-navy-950', isActive);
+                tab.classList.toggle('shadow-lg', isActive);
+                tab.classList.toggle('shadow-electric-500/20', isActive);
+                tab.classList.toggle('bg-navy-800', !isActive);
+                tab.classList.toggle('text-slate-300', !isActive);
+                tab.classList.toggle('border', !isActive);
+                tab.classList.toggle('border-navy-700', !isActive);
+            });
+        }
+
+        // Project Showcase Modal Data (Current, Future & Completed)
+        const projectDetails = {
+            schoolPortal: {
+                tag: 'Current Project',
+                status: 'In Progress · 65%',
+                statusClass: 'bg-electric-500/20 text-electric-300',
+                progress: 65,
+                title: 'Custom School Student Portal',
+                desc: 'A cross-platform student portal built with a Flutter frontend and a Python FastAPI/Uvicorn backend featuring Admission Number (AdmNo) authentication.',
+                stack: ['Flutter', 'Python FastAPI', 'Uvicorn', 'AdmNo Auth'],
+                features: [
+                    'Secure AdmNo-based login for students and parents',
+                    'Real-time school notices, timetables, and exam updates',
+                    'Downloadable notes, worksheets, and circulars',
+                    'Lightweight REST API designed for fast mobile performance'
+                ]
+            },
+            coachingAttendance: {
+                tag: 'Current Project',
+                status: 'In Progress · 40%',
+                statusClass: 'bg-electric-500/20 text-electric-300',
+                progress: 40,
+                title: 'Coaching Attendance & Lead Web App',
+                desc: 'An all-in-one web dashboard helping coaching centers track daily batch attendance, follow up on new demo-class enquiries, and reduce manual register work.',
+                stack: ['HTML/Tailwind', 'FastAPI', 'SQLite', 'WhatsApp Links'],
+                features: [
+                    'One-tap daily attendance marking by batch',
+                    'New enquiry lead pipeline with follow-up status',
+                    'Quick WhatsApp reminders for absent students or leads',
+                    'Clean responsive dashboard usable on phone or PC'
+                ]
+            },
+            invoiceSaas: {
+                tag: 'Future Project',
+                status: 'Planned / Roadmap',
+                statusClass: 'bg-straw-gold/15 text-straw-amber',
+                progress: null,
+                title: 'Automated Invoice & WhatsApp Reminder SaaS',
+                desc: 'A simple subscription tool built for local businesses and tuition centers to generate clean PDF invoices and send polite payment reminders automatically.',
+                stack: ['Python', 'WhatsApp API', 'PDF Engine', 'Cloud Hosting'],
+                features: [
+                    'Instant branded PDF invoice generation in seconds',
+                    'Scheduled WhatsApp fee and invoice due reminders',
+                    'Monthly income summary and pending dues dashboard',
+                    'Zero technical setup required for non-tech owners'
+                ]
+            },
+            quizPlatform: {
+                tag: 'Future Project',
+                status: 'Planned / Roadmap',
+                statusClass: 'bg-straw-gold/15 text-straw-amber',
+                progress: null,
+                title: 'Multi-Tenant Quiz & Mock Test Platform',
+                desc: 'A scalable EdTech platform allowing multiple coaching centers to host timed online mock tests, grade submissions automatically, and share student scorecards.',
+                stack: ['FastAPI', 'PostgreSQL', 'Tailwind CSS', 'Analytics'],
+                features: [
+                    'Timed MCQ tests with instant auto-grading',
+                    'Separate isolated workspaces for each coaching center',
+                    'Downloadable performance scorecards and rank lists',
+                    'Mobile-first exam interface for students on any device'
+                ]
+            },
+            coachingSite: {
+                tag: 'Completed Project',
+                status: 'Completed · Live',
+                statusClass: 'bg-emerald-500/15 text-emerald-300',
+                progress: null,
+                title: 'Coaching Center Landing & Booking Site',
+                desc: 'A fast, mobile-first business landing page delivered to help a local coaching center showcase courses, highlight results, and capture demo bookings over WhatsApp.',
+                stack: ['HTML/Tailwind', 'JavaScript', 'WhatsApp CTA', 'SEO Ready'],
+                features: [
+                    'Clear hero section with direct demo-class booking CTA',
+                    'Structured course cards, batch timings, and fee highlights',
+                    'Student testimonials and results gallery for instant trust',
+                    'Optimized for rapid loading on mobile networks'
+                ]
+            },
+            telemetryViz: {
+                tag: 'Completed Project',
+                status: 'Completed · Live',
+                statusClass: 'bg-emerald-500/15 text-emerald-300',
+                progress: null,
+                title: 'Real-Time Hardware Telemetry Visualizer',
+                desc: 'A single-screen HTML/USB telemetry dashboard built to stream, inspect, and visualize live hardware sensor readings directly in the browser without installing drivers.',
+                stack: ['HTML/JS', 'Web Serial / USB', 'Live Charts', 'Single-File'],
+                features: [
+                    'Zero-install browser connection via USB / Web Serial',
+                    'Real-time telemetry graphs and live metric readouts',
+                    'Clean dark-mode dashboard built for continuous monitoring',
+                    'Portable single-file architecture for instant deployment'
+                ]
+            }
+        };
+
+        const modal = document.getElementById('project-modal');
+        const modalTag = document.getElementById('modal-tag');
+        const modalStatus = document.getElementById('modal-status');
+        const modalTitle = document.getElementById('modal-title');
+        const modalDesc = document.getElementById('modal-desc');
+        const modalProgressWrap = document.getElementById('modal-progress-wrap');
+        const modalProgressLabel = document.getElementById('modal-progress-label');
+        const modalProgressBar = document.getElementById('modal-progress-bar');
+        const modalStack = document.getElementById('modal-stack');
+        const modalFeatures = document.getElementById('modal-features');
+
+        function openProjectModal(key) {
+            const data = projectDetails[key];
+            if (!data) return;
+            modalTag.textContent = data.tag;
+            modalStatus.textContent = data.status;
+            modalStatus.className = `px-2.5 py-1 rounded-full text-xs font-semibold ${data.statusClass}`;
+            modalTitle.textContent = data.title;
+            modalDesc.textContent = data.desc;
+
+            if (typeof data.progress === 'number') {
+                modalProgressWrap.classList.remove('hidden');
+                modalProgressLabel.textContent = `${data.progress}%`;
+                modalProgressBar.style.width = `${data.progress}%`;
+            } else {
+                modalProgressWrap.classList.add('hidden');
+            }
+
+            modalStack.innerHTML = data.stack.map(tech => `<span class="px-2.5 py-1 rounded-lg bg-navy-800 border border-navy-700 text-slate-300 text-xs">${tech}</span>`).join('');
+            modalFeatures.innerHTML = data.features.map(item => `<li>${item}</li>`).join('');
+            modal.showModal();
+            modal.scrollTop = 0;
+        }
+
+        function closeProjectModal() {
+            modal.close();
+        }
+
+        // Close modal when clicking outside the dialog
+        modal.addEventListener('click', (event) => {
+            if (event.target !== modal) return;
+            const bounds = modal.getBoundingClientRect();
+            const outside = event.clientX < bounds.left || event.clientX > bounds.right ||
+                event.clientY < bounds.top || event.clientY > bounds.bottom;
+            if (outside) closeProjectModal();
+        });
+
+        // Quote Form Submission Handler
+        const quoteForm = document.getElementById('quote-form');
+        const formSuccess = document.getElementById('form-success');
+        const successText = document.getElementById('success-text');
+
+        quoteForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const userName = document.getElementById('name').value.trim();
+            const selectedService = document.getElementById('service').value;
+            successText.textContent = `Thanks, ${userName}! Your inquiry for "${selectedService}" has been received. We'll reach out shortly.`;
+            quoteForm.classList.add('hidden');
+            formSuccess.classList.remove('hidden');
+        });
+
+        function resetQuoteForm() {
+            quoteForm.reset();
+            formSuccess.classList.add('hidden');
+            quoteForm.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
